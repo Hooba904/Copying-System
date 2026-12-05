@@ -1,0 +1,16 @@
+
+{
+  "name": "نظام إدارة قسم النسخ والمراجعة",
+  "short_name": "النسخ والمراجعة",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#0f172a",
+  "background_color": "#f1f5f9",
+  "icons": [
+    { "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMGYxNzJhIi8+PHJlY3QgeD0iMTUwIiB5PSIxMTAiIHdpZHRoPSIyMTIiIGhlaWdodD0iMjcyIiByeD0iMjAiIGZpbGw9IiNmMWY1ZjkiLz48cGF0aCBkPSJNMTk2IDE5MGgxMjBNMTk2IDI0MGgxMjBNMTk2IDI5MGg3MiIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUwIDM1MGwzMiAzMiA2NC03MiIgc3Ryb2tlPSIjMDQ3ODU3IiBzdHJva2Utd2lkdGg9IjI4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMGYxNzJhIi8+PHJlY3QgeD0iMTUwIiB5PSIxMTAiIHdpZHRoPSIyMTIiIGhlaWdodD0iMjcyIiByeD0iMjAiIGZpbGw9IiNmMWY1ZjkiLz48cGF0aCBkPSJNMTk2IDE5MGgxMjBNMTk2IDI0MGgxMjBNMTk2IDI5MGg3MiIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUwIDM1MGwzMiAzMiA2NC03MiIgc3Ryb2tlPSIjMDQ3ODU3IiBzdHJva2Utd2lkdGg9IjI4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
