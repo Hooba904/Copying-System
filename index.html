@@ -329,7 +329,7 @@ function renderSettings(){
   <table style="margin-top:12px"><tr><th>الاسم</th><th>الوظيفة</th><th>إجراء</th></tr>`;
   for(const e of db.employees){
     h+=`<tr><td><b>${esc(e.name)}</b></td><td><span class="badge ${e.role==='copyist'?'role-copy':'role-rev'}">${e.role==='copyist'?'ناسخ':'مراجع'}</span></td>
-    <td><button class="btn btn-danger btn-sm" onclick="delEmployee(${e.id})">حذف</button></td></tr>`;
+    <td><button class="btn btn-ghost btn-sm" onclick="editEmployee(${e.id})">تعديل</button> <button class="btn btn-danger btn-sm" onclick="delEmployee(${e.id})">حذف</button></td></tr>`;
   }
   h+=db.employees.length?'':'<tr><td colspan="3" class="muted" style="text-align:center">لا يوجد موظفون بعد</td></tr>';
   h+=`</table></div>`;
@@ -356,7 +356,7 @@ function renderSettings(){
     <table><tr><th>رقم/حرف العضو</th><th>الاسم</th><th>إجراء</th></tr>`;
     for(const mb of c.members){
       h+=`<tr><td><span class="chip">${esc(mb.code)}</span></td><td><b>${esc(mb.name)}</b></td>
-      <td><button class="btn btn-danger btn-sm" onclick="delMember(${mb.id})">حذف</button></td></tr>`;
+      <td><button class="btn btn-ghost btn-sm" onclick="editMember(${mb.id})">تعديل الاسم</button> <button class="btn btn-danger btn-sm" onclick="delMember(${mb.id})">حذف</button></td></tr>`;
     }
     h+=c.members.length?'':'<tr><td colspan="3" class="muted" style="text-align:center">لا يوجد أعضاء في هذه الدائرة بعد</td></tr>';
     h+=`</table>
@@ -391,8 +391,22 @@ function addMember(ev,cid){ev.preventDefault();const f=ev.target;const c=circuit
   c.members.push({id:nid(),code,name});save();renderAll();toast('تمت إضافة العضو '+name)}
 function delMember(id){if(db.assignments.some(a=>a.memberId===id)){toast('لا يمكن حذف عضو مرتبط بمهام',true);return}
   for(const c of db.circuits){c.members=c.members.filter(m=>m.id!==id)}save();renderAll();toast('تم حذف العضو')}
+function editMember(id){
+  let member=null;for(const c of db.circuits){member=c.members.find(m=>m.id===id);if(member)break}
+  if(!member)return;const value=prompt('اكتب اسم العضو الجديد:',member.name);if(value===null)return;const name=value.trim();
+  if(!name){toast('اسم العضو مطلوب',true);return}member.name=name;save();renderAll();toast('تم حفظ اسم العضو الجديد')
+}
 function addEmployee(ev){ev.preventDefault();const f=ev.target;const name=f.name.value.trim();if(!name)return;
   db.employees.push({id:nid(),name,role:f.role.value});save();renderAll();toast('تمت إضافة الموظف '+name)}
+function editEmployee(id){
+  const e=empById(id);if(!e)return;const value=prompt('اكتب اسم الموظف الجديد:',e.name);if(value===null)return;const name=value.trim();
+  if(!name){toast('اسم الموظف مطلوب',true);return}
+  let role=e.role;const roleValue=prompt('حدد الوظيفة الجديدة بكتابة (ناسخ) أو (مراجع). اتركها كما هي بالضغط على إلغاء:',role==='copyist'?'ناسخ':'مراجع');
+  if(roleValue!==null){const v=roleValue.trim();if(v==='ناسخ'||v.toLowerCase()==='copyist')role='copyist';else if(v==='مراجع'||v.toLowerCase()==='reviewer')role='reviewer';else{toast('الوظيفة غير صحيحة؛ اكتب ناسخ أو مراجع',true);return}}
+  const linked=db.assignments.some(a=>(a.copyistId===id&&role!=='copyist')||(a.reviewerId===id&&role!=='reviewer'));
+  if(linked){toast('لا يمكن تغيير وظيفة موظف مرتبط بتكليفات في هذه الوظيفة. غيّر الاسم فقط أو عالج التكليفات أولاً.',true);role=e.role;return}
+  e.name=name;e.role=role;save();renderAll();toast('تم حفظ بيانات الموظف')
+}
 function delEmployee(id){for(const a of db.assignments){if(a.copyistId===id)a.copyistId=null;if(a.reviewerId===id)a.reviewerId=null}
   db.employees=db.employees.filter(x=>x.id!==id);if(copyistSel===id)copyistSel=0;if(reviewerSel===id)reviewerSel=0;save();renderAll();toast('تم حذف الموظف')}
 function exportJson(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نسخة-احتياطية-قسم-النسخ-والمراجعة.json';a.click();toast('تم تصدير النسخة الاحتياطية')}
