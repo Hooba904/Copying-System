@@ -870,7 +870,10 @@ function deliverAll(){let n=0;for(const r of monthRows())if(doDeliver(r.id))n++;
 function renderReportsForm(){
   const el=document.getElementById('tab-reports');
   let h=`<div class="fl"><h2 style="margin:0;font-size:22px;font-weight:900">التقارير (جاهزة للطباعة)</h2><button class="btn btn-dark" style="margin-inline-start:auto" onclick="window.print()">🖨️ طباعة التقرير</button></div>`;
+  const reportMonths=[...db.months].sort((a,b)=>(b.year-a.year)||(b.month-a.month));
+  const currentReportMonth=curMonth();
   h+=`<div class="card" id="rptFilters"><div class="row">
+    <div><label>الشهر / الجلسة</label><select id="rptMonth" class="sel">${reportMonths.map(m=>`<option value="${m.id}" ${currentReportMonth&&m.id===currentReportMonth.id?'selected':''}>${esc(monthLabel(m))}${m.status==='closed'?' (مغلقة)':''}</option>`).join('')}</select></div>
     <div><label>نوع التقرير</label><select id="rptType" class="sel"><option value="circuit">تقرير دائرة</option><option value="employee">تقرير موظف</option><option value="matrix">سجل عدد الأحكام لكل عضو في كل دائرة</option></select></div>
     <div><label>الدائرة</label><select id="rptCircuit" class="sel"><option value="0">كل الدوائر</option>${db.circuits.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
     <div><label>الموظف</label><select id="rptEmp" class="sel"><option value="0">— اختر موظفاً —</option>${db.employees.map(e=>`<option value="${e.id}">${esc(e.name)} (${e.role==='copyist'?'ناسخ':'مراجع'})</option>`).join('')}</select></div>
@@ -883,9 +886,11 @@ function renderReport(){
   const type=document.getElementById('rptType').value;
   const cid=Number(document.getElementById('rptCircuit').value);
   const eid=Number(document.getElementById('rptEmp').value);
-  const m=curMonth();
+  const monthId=Number(document.getElementById('rptMonth').value);
+  const m=monthById(monthId);
+  if(!m){document.getElementById('reportArea').innerHTML='<div class="empty">لا توجد جلسات شهرية مسجلة لعرض التقرير</div>';return}
   ensureCircuitSessions(m);
-  let rows=monthRows();
+  let rows=db.assignments.filter(a=>a.monthId===m.id);
   if(cid)rows=rows.filter(r=>r.circuitId===cid);
   const sum=a=>a.reduce((x,r)=>x+r.count,0);
   let title='';
